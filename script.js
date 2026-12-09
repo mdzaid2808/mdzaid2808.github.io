@@ -128,7 +128,7 @@ return '' +
 '<div class="front-main">' +
 '<p class="cat">'+esc(p.cat)+'</p>' +
 '<h3 class="title">'+esc(p.title)+'</h3>' +
-'<span class="flip-hint"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>Hover to see details</span>' +
+'<span class="flip-hint"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg><span class="hint-hover">Hover to see details</span><span class="hint-tap">Tap to see details</span></span>' +
 '</div>' +
 '</div>' +
 '<div class="face back" inert>' +
