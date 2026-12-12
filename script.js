@@ -88,7 +88,8 @@ sparkles: '<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 
 briefcase: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v2M3 13h18"/>',
 pulse: '<path d="M3 12h4l2.5-6 4 12L16 12h5"/>',
 book: '<path d="M12 6c-1.8-1.6-4.2-2.2-8-2v14c3.8-.2 6.2.4 8 2 1.8-1.6 4.2-2.2 8-2V4c-3.8-.2-6.2.4-8 2Z"/><path d="M12 6v14"/>',
-scale: '<path d="M12 4v16M7 20h10M12 6H5m7 0h7"/><path d="M5 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L5 6ZM19 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L19 6Z"/>'
+scale: '<path d="M12 4v16M7 20h10M12 6H5m7 0h7"/><path d="M5 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L5 6ZM19 6l-2.4 5a3.4 3.4 0 0 0 4.8 0L19 6Z"/>',
+        bellOff: '<path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/><path d="M4 4l16 16"/>'
 };
 var MOTIF = '<svg width="210" height="150" viewBox="0 0 210 150"><rect x="4" y="4" width="202" height="142" rx="10"/><path d="M4 52h202M4 100h202M72 4v142M140 4v142"/><circle cx="105" cy="76" r="26" stroke-dasharray="4 5"/><circle cx="105" cy="76" r="5"/><circle cx="128" cy="60" r="4"/></svg>';
 var SECTIONS = {
@@ -100,7 +101,18 @@ var SECTIONS = {
 "grid-projects": [
 { num: "04", badge: "LIVE", icon: "chart", accent: "#60a5fa", glow: "rgba(96,165,250,.14)", cat: "Student Productivity", title: "Attendo", what: "Timetable-driven attendance tracker with per-period marking, holiday-aware percentage calculation, subject analytics and a simulator that predicts your future attendance before you bunk.", why: "Every student guesses their attendance and bunk margin. Attendo gives exact numbers from your real timetable — no guessing, no surprises at semester end.", tech: ["JavaScript", "Capacitor", "Cloudflare Workers", "AI Timetable Scan", "Netlify"], context: "Live on web + Android app · used daily", link: "https://attendo-android.netlify.app/" },
 { num: "05", badge: "LIVE", icon: "plane", accent: "#38bdf8", glow: "rgba(56,189,248,.13)", cat: "Travel & Finance", title: "Travel Expenser", what: "Tracks trip spending, keeps expenses organized and supports splitting shared costs between travelers, so nobody has to do maths at the end of a trip.", why: "Group trips always end with confusing screenshots and half-remembered payments. This keeps every expense and split in one clear place.", tech: ["Expense Tracking", "Cost Splitting", "Responsive UI"], context: "Live product · mobile-first design", link: "https://precious-fenglisu-f4186e.netlify.app/" },
-{ num: "06", badge: "CLIENT", icon: "sparkles", accent: "#a78bfa", glow: "rgba(167,139,250,.15)", wide: true, cat: "Freelance Microsite", title: "Custom Celebration Experience", what: "Freelance single-page experience built for a client's personal celebration, focused on visual storytelling, responsive design and polished presentation.", why: "A personal celebration deserved more than a plain photo dump — a small, crafted web experience the client could share with anyone.", tech: ["Freelance", "Frontend", "Netlify"], context: "Client work · delivered & deployed", link: "https://effortless-druid-2066f4.netlify.app/" }
+{ num: "06", badge: "CLIENT", icon: "sparkles", accent: "#a78bfa", glow: "rgba(167,139,250,.15)", wide: true, cat: "Freelance Microsite", title: "Custom Celebration Experience", what: "Freelance single-page experience built for a client's personal celebration, focused on visual storytelling, responsive design and polished presentation.", why: "A personal celebration deserved more than a plain photo dump — a small, crafted web experience the client could share with anyone.", tech: ["Freelance", "Frontend", "Netlify"], context: "Client work · delivered & deployed", link: "https://effortless-druid-2066f4.netlify.app/" },
+          {
+            num: "07", badge: "LIVE", icon: "bellOff", accent: "#e07856", glow: "rgba(224,120,86,.14)", wide: true,
+            cat: "Android App \u00b7 Location Automation",
+            title: "SilentZone",
+            what: "Native Android app that silences your phone automatically in places you choose \u2014 college, library, office \u2014 and returns it to normal when you leave. It also watches manual silent: a reminder every 10 minutes, auto-normal after 30, plus a silent lock for exams.",
+            why: "I kept forgetting to silent my phone in class, then forgot to turn it back on and missed calls. SilentZone handles both sides automatically, based on where I am.",
+            tech: ["Kotlin", "Jetpack Compose", "Geofencing", "OpenStreetMap", "Foreground Service"],
+            context: "Live on GitHub \u00b7 APK download available",
+            link: "https://github.com/mdzaid2808/SilentZone/releases/download/v1.0/SilentZone-v1.0.apk",
+            linkLabel: "Download APK"
+          }
 ],
 "grid-ai": [
 { num: "AI 01", badge: "LIVE", icon: "briefcase", accent: "#a78bfa", glow: "rgba(167,139,250,.14)", cat: "Career AI", title: "CareerSpring", what: "AI career companion that helps users review resumes, explore career paths, build personalized learning roadmaps and prepare for interviews through guided AI assistance.", why: "Students know they need a roadmap but not where to start. CareerSpring turns a resume into a clear, personal next-step plan.", tech: ["Streamlit", "Career AI", "Resume Analysis"], context: "AI Lab · live demo", link: "https://career-spring-fncchxgz3f2ym9lgnzuace.streamlit.app/" },
@@ -137,7 +149,7 @@ return '' +
 '<p class="label">Why I built it</p><p>'+esc(p.why)+'</p>' +
 '<p class="label">Tech stack</p>'+techHTML+roomNote +
 '<div class="back-foot"><span class="context">'+esc(p.context)+'</span>' +
-'<a class="live-link" href="'+p.link+'" target="_blank" rel="noopener">Live demo &#8599;</a></div>' +
+'<a class="live-link" href="'+p.link+'" target="_blank" rel="noopener">' + (p.linkLabel || "Live demo") + ' &#8599;</a></div>' +
 '</div>' +
 '</div>' +
 '</article>';
